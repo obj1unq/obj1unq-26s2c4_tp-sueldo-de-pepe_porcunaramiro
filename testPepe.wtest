@@ -1,10 +1,47 @@
 import pepe.*
 
-describe "Sueldo Pepe" {
-	
-	test "Test 1" {
-		//TODO: Implementame
-	}
+describe "Casos de prueba oficiales para el sueldo de Pepe" {
 
-	
+  test "Caso 1: Pepe cadete, resultados monto fijo y presentismo normal con 3 faltas" {
+    // Arrange (Preparación del escenario)
+    pepe.categoria(cadete)
+    pepe.bonoResultados(montoFijo)
+    pepe.bonoPresentismo(normal)
+    pepe.faltas(3)
+    
+    // Act & Assert (Invocación y Verificación)
+    assert.equals(20800, pepe.sueldo()) [1]
+  }
+
+  test "Caso 2: Pepe gerente, resultados por porcentaje y presentismo nulo" {
+    // Arrange
+    pepe.categoria(gerente)
+    pepe.bonoResultados(porcentaje)
+    pepe.bonoPresentismo(bonoNulo)
+    
+    // Act & Assert
+    assert.equals(16500, pepe.sueldo()) [1]
+  }
+
+  test "Caso 3: Pepe cadete, resultados por porcentaje y presentismo normal sin faltas" {
+    // Arrange
+    pepe.categoria(cadete)
+    pepe.bonoResultados(porcentaje)
+    pepe.bonoPresentismo(normal)
+    pepe.faltas(0)
+    
+    // Act & Assert
+    assert.equals(24000, pepe.sueldo()) [1]
+  }
+
+  test "Caso 4: Pepe cadete, resultados por porcentaje y presentismo normal con una falta" {
+    // Arrange
+    pepe.categoria(cadete)
+    pepe.bonoResultados(porcentaje)
+    pepe.bonoPresentismo(normal)
+    pepe.faltas(1)
+    
+    // Act & Assert
+    assert.equals(23000, pepe.sueldo()) [1]
+  }
 }

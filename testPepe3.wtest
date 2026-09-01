@@ -1,0 +1,27 @@
+import pepe.*
+
+describe "Pruebas de Integración - Segunda Parte" {
+
+  test "Verificación de sueldos cruzados: Pepe, Roque y Ernesto" {
+    // --- ARRANGE (Preparación del escenario) ---
+    
+    // Configuración de Pepe (medio tiempo cadete, porcentaje, demagógico, 1 falta)
+    medioTiempo.categoriaBase(cadete)
+    pepe.categoria(medioTiempo)
+    pepe.bonoResultados(porcentaje)
+    pepe.bonoPresentismo(demagogico)
+    pepe.faltas(1)
+
+    // Configuración de Roque (monto fijo)
+    roque.bonoResultados(montoFijo)
+
+    // Configuración de Ernesto (compañero Pepe, ajuste)
+    ernesto.companiero(pepe)
+    ernesto.bonoPresentismo(ajuste)
+
+    // --- ACT & ASSERT (Ejecución y Verificación) ---
+    assert.equals(11500, pepe.sueldo())
+    assert.equals(37800, roque.sueldo())
+    assert.equals(10100, ernesto.sueldo())
+  }
+}
